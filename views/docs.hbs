@@ -1,0 +1,166 @@
+<h1> API Biblioteca</h1>
+
+<p><b>Base URL:</b> http://localhost:3000/api</p>
+
+<hr>
+
+<h2>LIBROS</h2>
+
+<h3>GET /libros</h3>
+<p>Obtiene todos los libros</p>
+
+<h3>GET /libros/:id</h3>
+<p>Obtiene un libro por ID</p>
+
+<h3>POST /libros</h3>
+<p>Crea un libro</p>
+<p><b>Body:</b></p>
+<pre>
+{
+  "titulo": "Libro",
+  "autor_id": 1,
+  "categoria_id": 1
+}
+</pre>
+<p><b>Respuesta:</b></p>
+<pre>
+{
+  "id": 1
+}
+</pre>
+
+<h3>PUT /libros/:id</h3>
+<p>Actualiza completamente un libro</p>
+
+<h3>PATCH /libros/:id</h3>
+<p>Actualiza parcialmente un libro</p>
+
+<h3>DELETE /libros/:id</h3>
+<p>Elimina un libro</p>
+
+<h3>GET /libros/disponibles</h3>
+<p>Obtiene libros disponibles</p>
+
+<h3>GET /libros/autor/:id</h3>
+<p>Obtiene libros por autor</p>
+
+<hr>
+
+<h2>USUARIOS</h2>
+
+<h3>GET /usuarios</h3>
+<p>Lista de usuarios</p>
+
+<h3>GET /usuarios/:id</h3>
+<p>Usuario por ID</p>
+
+<h3>POST /usuarios</h3>
+<p>Crea usuario</p>
+<pre>
+{
+  "nombre": "Juan",
+  "email": "juan@mail.com"
+}
+</pre>
+
+<h3>PUT /usuarios/:id</h3>
+<p>Actualiza usuario completo</p>
+
+<h3>PATCH /usuarios/:id</h3>
+<p>Actualización parcial</p>
+
+<h3>DELETE /usuarios/:id</h3>
+<p>Elimina usuario</p>
+
+<h3>GET /usuarios/email/:email</h3>
+<p>Busca usuario por email</p>
+
+<h3>GET /usuarios/con-prestamos</h3>
+<p>Usuarios con préstamos</p>
+
+<hr>
+
+<h2>CATEGORÍAS</h2>
+
+<h3>GET /categorias</h3>
+<p>Lista categorías</p>
+
+<h3>GET /categorias/:id</h3>
+<p>Detalle categoría</p>
+
+<h3>POST /categorias</h3>
+<pre>
+{
+  "nombre": "Novela"
+}
+</pre>
+
+<h3>PUT /categorias/:id</h3>
+<p>Actualizar categoría</p>
+
+<h3>PATCH /categorias/:id</h3>
+<p>Modificar categoría</p>
+
+<h3>DELETE /categorias/:id</h3>
+<p>Eliminar categoría</p>
+
+<h3>GET /categorias/buscar/:nombre</h3>
+<p>Buscar categoría</p>
+
+<h3>GET /categorias/con-libros</h3>
+<p>Categorías con libros</p>
+
+<hr>
+
+<h2>PRÉSTAMOS</h2>
+
+<h3>GET /prestamos</h3>
+<p>Lista de préstamos</p>
+
+<h3>GET /prestamos/:id</h3>
+<p>Préstamo por ID</p>
+
+<h3>POST /prestamos</h3>
+<pre>
+{
+  "usuario_id": 1,
+  "libro_id": 1
+}
+</pre>
+
+<h3>PUT /prestamos/:id</h3>
+<p>Actualizar préstamo</p>
+
+<h3>PATCH /prestamos/:id</h3>
+<p>Modificar préstamo</p>
+
+<h3>DELETE /prestamos/:id</h3>
+<p>Eliminar préstamo</p>
+
+<h3>GET /prestamos/activos</h3>
+<p>Préstamos activos</p>
+
+<h3>GET /prestamos/usuario/:id</h3>
+<p>Préstamos por usuario</p>
+
+<hr>
+
+<h2>CÓDIGOS HTTP</h2>
+
+<ul>
+<li>200 → OK</li>
+<li>201 → Creado</li>
+<li>400 → Error de datos</li>
+<li>404 → No encontrado</li>
+<li>500 → Error servidor</li>
+</ul>
+
+<hr>
+
+<h2>NOTAS</h2>
+
+<ul>
+<li>Todos los endpoints usan JSON</li>
+<li>Las claves foráneas deben existir</li>
+<li>Seguir orden: autores → categorías → libros → usuarios → préstamos</li>
+</ul>
